@@ -1,0 +1,16 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const admin_controller_1 = require("./admin.controller");
+const auth_middleware_1 = require("../../middlewares/auth.middleware");
+const router = (0, express_1.Router)();
+router.use(auth_middleware_1.protect, (0, auth_middleware_1.authorize)('admin'));
+router.get('/dashboard', admin_controller_1.getAdminDashboard);
+router.get('/kitchens', admin_controller_1.getAdminKitchens);
+router.patch('/kitchens/:id/verify', admin_controller_1.verifyKitchen);
+router.get('/users', admin_controller_1.getAdminUsers);
+router.patch('/users/:id/toggle-status', admin_controller_1.toggleUserStatus);
+router.get('/zones', admin_controller_1.getServiceZones);
+router.post('/zones', admin_controller_1.createServiceZone);
+router.patch('/zones/:id/pin-codes', admin_controller_1.updateServiceZonePins);
+exports.default = router;

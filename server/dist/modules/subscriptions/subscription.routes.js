@@ -1,0 +1,15 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const subscription_controller_1 = require("./subscription.controller");
+const auth_middleware_1 = require("../../middlewares/auth.middleware");
+const router = (0, express_1.Router)();
+router.use(auth_middleware_1.protect, (0, auth_middleware_1.authorize)('user'));
+router.get('/my-plans', subscription_controller_1.getMySubscriptions);
+router.get('/:id', subscription_controller_1.getSubscriptionById);
+router.patch('/:id/pause', subscription_controller_1.pauseOrSkipSubscription);
+router.patch('/:id/customize', subscription_controller_1.updateSubscriptionPreferences);
+router.get('/my-deliveries', subscription_controller_1.getMyDeliveries);
+router.get('/tickets', subscription_controller_1.getMyTickets);
+router.post('/tickets', subscription_controller_1.createSupportTicket);
+exports.default = router;

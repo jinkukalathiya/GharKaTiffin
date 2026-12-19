@@ -1,0 +1,10 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const payment_controller_1 = require("./payment.controller");
+const auth_middleware_1 = require("../../middlewares/auth.middleware");
+const router = (0, express_1.Router)();
+router.post('/webhook', payment_controller_1.handleRazorpayWebhook);
+router.post('/create-order', auth_middleware_1.protect, (0, auth_middleware_1.authorize)('user'), payment_controller_1.createSubscriptionOrder);
+router.post('/verify', auth_middleware_1.protect, (0, auth_middleware_1.authorize)('user'), payment_controller_1.verifySubscriptionPayment);
+exports.default = router;

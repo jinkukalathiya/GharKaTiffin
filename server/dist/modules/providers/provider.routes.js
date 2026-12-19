@@ -1,0 +1,18 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const provider_controller_1 = require("./provider.controller");
+const auth_middleware_1 = require("../../middlewares/auth.middleware");
+const router = (0, express_1.Router)();
+router.use(auth_middleware_1.protect, (0, auth_middleware_1.authorize)('provider'));
+router.get('/kitchen', provider_controller_1.getMyKitchen);
+router.post('/kitchen', provider_controller_1.upsertMyKitchen);
+router.put('/kitchen', provider_controller_1.upsertMyKitchen);
+router.post('/plans', provider_controller_1.createMealPlan);
+router.patch('/plans/:planId/toggle', provider_controller_1.toggleMealPlan);
+router.put('/plans/:planId/menu', provider_controller_1.updatePlanMenu);
+router.get('/daily-prep', provider_controller_1.getDailyPrepSheet);
+router.post('/daily-prep/generate', provider_controller_1.generateDailyPrepBatch);
+router.patch('/orders/:orderId/status', provider_controller_1.updateOrderStatus);
+router.get('/earnings', provider_controller_1.getProviderEarnings);
+exports.default = router;
